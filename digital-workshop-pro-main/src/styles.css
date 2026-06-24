@@ -1,0 +1,102 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-neon-pink: var(--neon-pink);
+  --color-neon-cyan: var(--neon-cyan);
+  --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-sans: "Cairo", "Tajawal", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.16 0.012 80);
+  --foreground: oklch(0.97 0.012 80);
+  --card: oklch(0.21 0.015 80);
+  --card-foreground: oklch(0.97 0.012 80);
+  --popover: oklch(0.21 0.015 80);
+  --popover-foreground: oklch(0.97 0.012 80);
+  --primary: oklch(0.82 0.14 85);
+  --primary-foreground: oklch(0.16 0.012 80);
+  --secondary: oklch(0.28 0.02 80);
+  --secondary-foreground: oklch(0.97 0.012 80);
+  --muted: oklch(0.24 0.015 80);
+  --muted-foreground: oklch(0.7 0.02 80);
+  --accent: oklch(0.32 0.04 80);
+  --accent-foreground: oklch(0.97 0.012 80);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.3 0.02 80 / 60%);
+  --input: oklch(0.28 0.02 80);
+  --ring: oklch(0.82 0.14 85);
+  --gold: oklch(0.82 0.14 85);
+  --gold-soft: oklch(0.72 0.12 80);
+  --neon-pink: oklch(0.7 0.27 340);
+  --neon-cyan: oklch(0.82 0.16 220);
+
+  --gradient-gold: linear-gradient(135deg, oklch(0.86 0.15 90), oklch(0.7 0.16 70));
+  --gradient-dark: linear-gradient(180deg, oklch(0.18 0.012 80), oklch(0.12 0.012 80));
+  --gradient-neon: linear-gradient(135deg, oklch(0.7 0.27 340), oklch(0.65 0.22 280), oklch(0.82 0.16 220));
+  --shadow-luxe: 0 30px 80px -20px oklch(0 0 0 / 0.6), 0 0 0 1px oklch(0.82 0.14 85 / 0.12);
+  --shadow-gold: 0 10px 40px -10px oklch(0.82 0.14 85 / 0.5);
+  --shadow-neon: 0 10px 40px -10px oklch(0.7 0.27 340 / 0.6);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-family: var(--font-sans); }
+  body {
+    background: var(--gradient-dark);
+    color: var(--color-foreground);
+    min-height: 100vh;
+  }
+}
+
+@utility text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-neon {
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility shadow-luxe { box-shadow: var(--shadow-luxe); }
+@utility shadow-gold { box-shadow: var(--shadow-gold); }
+@utility shadow-neon { box-shadow: var(--shadow-neon); }
+@utility bg-gradient-gold { background: var(--gradient-gold); }
+@utility bg-gradient-neon { background: var(--gradient-neon); }
